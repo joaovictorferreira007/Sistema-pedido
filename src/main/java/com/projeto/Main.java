@@ -34,10 +34,15 @@ public class Main {
                     System.out.print("Nome: ");
                     String nome = scanner.nextLine();
 
+                    if (nome.trim().isEmpty()) {
+                        System.out.println("Nome não pode ficar vazio!");
+                        break;
+                    }
+
                     System.out.print("Email: ");
                     String email = scanner.nextLine();
 
-                    if (!email.contains("@")) {
+                    if (!email.contains("@") || email.trim().isEmpty()) {
                         System.out.println("Email inválido!");
                         break;
                     }
@@ -45,7 +50,17 @@ public class Main {
                     System.out.print("CEP: ");
                     String cep = scanner.nextLine();
 
+                    if (cep.length() != 8 || !cep.matches("\\d+")) {
+                        System.out.println("CEP inválido! Digite apenas 8 números.");
+                        break;
+                    }
+
                     String cidade = ViaCepService.buscarCidade(cep);
+
+                    if (cidade.equals("Cidade não encontrada")) {
+                        System.out.println("CEP não encontrado!");
+                        break;
+                    }
 
                     System.out.println("Cidade encontrada: " + cidade);
 
